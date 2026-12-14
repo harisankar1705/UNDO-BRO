@@ -785,6 +785,194 @@ html, body {
   animation: shake 0.22s ease;
 }
 
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mission Control Modal & Toast */
+.missions-card {
+  width: 680px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.missions-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.missions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.mission-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-main);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.mission-row:hover {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.mission-row.done {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.mission-status {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.mission-row.done .mission-status {
+  background: var(--success);
+  color: #052e16;
+}
+
+.mission-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mission-goal {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.mission-toast {
+  position: fixed;
+  bottom: 72px;
+  right: 20px;
+  max-width: 380px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #111827;
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  z-index: 40;
+}
+
+.mission-toast.hidden {
+  display: none;
+}
+
+.toast-badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--success);
+  margin-bottom: 4px;
+}
+
+.toast-lesson {
+  font-size: 13px;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+/* Undo Map */
+.map-board {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  height: 410px;
+  border-radius: 16px;
+  background: #0d131f;
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-origin {
+  position: absolute;
+  left: 10%;
+  top: 20%;
+  transform: translate(-50%, -50%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5);
+  z-index: 2;
+}
+
+.map-pins {
+  position: absolute;
+  inset: 0;
+}
+
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.92);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.14s ease, opacity 0.2s ease, border-color 0.15s ease;
+  z-index: 3;
+}
+
+.map-pin:hover {
+  transform: translate(-50%, -54%) scale(1.05);
+  border-color: var(--danger);
+}
+
+.map-pin.pin-keep {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(20, 83, 45, 0.88);
+}
+
+.map-pin.gone {
+  opacity: 0.38;
+  border-style: dashed;
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
 @media (max-width: 820px) {
   .phase-pill {
     display: none;

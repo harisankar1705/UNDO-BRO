@@ -29,9 +29,13 @@
         <button class="tab-btn" data-game="diet">🍕 Diet</button>
         <button class="tab-btn" data-game="alarm">⏰ Alarm</button>
         <button class="tab-btn" data-game="thoughts">🧠 Overthinking</button>
+        <button class="tab-btn" data-game="map">🗺 Map</button>
       </nav>
 
       <div class="hud-right">
+        <button class="btn btn-gold" id="btnMissions" title="View your 10 Undo Missions & takeaways">
+          🎯 Missions: 0/10
+        </button>
         <button class="btn btn-toggle active" id="btnGlobalSound" title="Toggle sound effects">
           🔊 Sound
         </button>
@@ -153,7 +157,28 @@
       <section class="game-view" id="view-diet"></section>
       <section class="game-view" id="view-alarm"></section>
       <section class="game-view" id="view-thoughts"></section>
+      <section class="game-view" id="view-map"></section>
     </main>
+
+    <!-- Mission Control Modal -->
+    <div class="modal-overlay hidden" id="missionsModal">
+      <div class="modal-card missions-card">
+        <div class="modal-header">
+          <div>
+            <h2>The Undo Mission: Daily Reset</h2>
+            <p class="missions-sub" id="missionsSummary">0 of 10 life-stress missions cleared.</p>
+          </div>
+          <button class="icon-btn" id="btnCloseMissions" aria-label="Close">✕</button>
+        </div>
+        <div class="missions-list" id="missionsList"></div>
+        <div class="gallery-footer">
+          <button class="btn btn-secondary" id="btnResetMissions">↺ Reset Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Cleared Toast -->
+    <div class="mission-toast hidden" id="missionToast"></div>
   </div>
 
   <script type="module" src="src/main.js"></script>

@@ -10,8 +10,9 @@ const DARK_PATTERNS = [
 ];
 
 export class UndoUIHellGame {
-  constructor(root) {
+  constructor(root, onComplete) {
     this.root = root;
+    this.onComplete = onComplete;
     this.closed = [];
     this.undoStack = [];
     this._renderShell();
@@ -144,5 +145,7 @@ export class UndoUIHellGame {
       pct === 100
         ? 'All dark patterns eliminated! Hit Ctrl+Z if you weirdly miss being tracked.'
         : 'Every modern website in 2026. Undo these popups to reclaim your screen.';
+
+    if (pct === 100) this.onComplete?.();
   }
 }

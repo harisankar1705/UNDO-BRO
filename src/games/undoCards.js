@@ -4,9 +4,10 @@ import { sfx } from '../audio.js';
  * Reusable sarcastic card-smashing + Ctrl+Z engine for themed Undo games.
  */
 export class UndoCardGame {
-  constructor(root, config) {
+  constructor(root, config, onComplete) {
     this.root = root;
     this.cfg = config;
+    this.onComplete = onComplete;
     this.undone = [];
     this.undoStack = [];
     this._renderShell();
@@ -138,6 +139,7 @@ export class UndoCardGame {
       this.elQuip.textContent = this.cfg.quipRegret;
     } else if (targetsDone === targetsTotal) {
       this.elQuip.textContent = this.cfg.quipWin;
+      this.onComplete?.();
     } else {
       this.elQuip.textContent = this.cfg.quipDefault;
     }

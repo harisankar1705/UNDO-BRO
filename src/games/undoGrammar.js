@@ -52,8 +52,10 @@ const QUIPS = [
 ];
 
 export class UndoGrammarGame {
-  constructor(root) {
+  constructor(root, onComplete) {
     this.root = root;
+    this.onComplete = onComplete;
+    this.reachedMaxChaos = false;
     this.sentenceIdx = 0;
     this.levels = [];
     this.undoStack = [];
@@ -140,6 +142,7 @@ export class UndoGrammarGame {
     const s = SENTENCES[idx];
     this.levels = s.tokens.map(() => 0);
     this.undoStack = [];
+    this.reachedMaxChaos = false;
     this.elContext.textContent = s.context;
     this._sync();
   }
@@ -214,5 +217,11 @@ export class UndoGrammarGame {
 
     this.btnUndo.disabled = this.undoStack.length === 0;
     this.btnUndoAll.disabled = this.undoStack.length === 0;
+
+    if (chaosPct === 100) this.reachedMaxChaos = true;
+    if (politePct === 100 && this.reachedMaxChaos) {
+      this.reachedMaxChaos = false;
+      this.onComplete?.();
+    }
   }
 }

@@ -15,7 +15,8 @@ const SNAP_DISTANCE = 18;
 const MIN_PIECE_AREA = 1100;
 
 export class UndoPictureGame {
-  constructor() {
+  constructor(onComplete) {
+    this.onComplete = onComplete;
     this.canvas = document.getElementById('gameCanvas');
     this.ctx = this.canvas.getContext('2d');
 
@@ -714,6 +715,7 @@ export class UndoPictureGame {
     this.phase = 'SOLVED';
     sfx.victory();
     this._syncUI();
+    this.onComplete?.();
 
     for (let i = 0; i < 40; i++) {
       this._spawnSparks(

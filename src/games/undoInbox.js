@@ -10,8 +10,9 @@ const MAILS = [
 ];
 
 export class UndoInboxGame {
-  constructor(root) {
+  constructor(root, onComplete) {
     this.root = root;
+    this.onComplete = onComplete;
     this.shredded = [];
     this.undoStack = [];
     this._renderShell();
@@ -126,6 +127,7 @@ export class UndoInboxGame {
       this.elQuip.textContent = 'Uh oh. You just shredded your paycheck or free pizza in blind rage. Smash Ctrl+Z!';
     } else if (spamLeft === 0) {
       this.elQuip.textContent = 'Inbox Zero achieved! Zero meetings, paycheck intact. Peak inner peace.';
+      this.onComplete?.();
     } else {
       this.elQuip.textContent = 'Shred the pointless meetings. Keep the paycheck and pizza. Hit Ctrl+Z when rage goes too far.';
     }

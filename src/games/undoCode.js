@@ -24,8 +24,10 @@ const SNIPPETS = [
 ];
 
 export class UndoCodeGame {
-  constructor(root) {
+  constructor(root, onComplete) {
     this.root = root;
+    this.onComplete = onComplete;
+    this.hadOutage = false;
     this.snippetIdx = 0;
     this.broken = [];
     this.undoStack = [];
@@ -118,6 +120,7 @@ export class UndoCodeGame {
     const snip = SNIPPETS[idx];
     this.broken = snip.lines.map(() => false);
     this.undoStack = [];
+    this.hadOutage = false;
     this.lastLog = `✓ ${snip.file}: Build passing. Zero stress. Boring.`;
     this.elFileName.textContent = snip.file;
     this._sync();
@@ -201,5 +204,11 @@ export class UndoCodeGame {
 
     this.btnUndo.disabled = this.undoStack.length === 0;
     this.btnRevert.disabled = this.undoStack.length === 0;
+
+    if (brokenCount >= 3) this.hadOutage = true;
+    if (stability === 100 && this.hadOutage) {
+      this.hadOutage = false;
+      this.onComplete?.();
+    }
   }
 }
