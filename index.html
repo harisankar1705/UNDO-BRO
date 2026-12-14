@@ -3,129 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNDO MISSION — Slice &amp; Rearrange Puzzle</title>
+  <title>UNDO MISSION — Sarcastic Stress-Relief Arcade</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top HUD -->
+    <!-- Top Arcade Bar -->
     <header class="hud-bar">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">✂</span>
+        <span class="brand-icon" aria-hidden="true">↩</span>
         <div>
           <h1>UNDO MISSION</h1>
-          <p class="subtitle">Disassemble &amp; Rearrange</p>
+          <p class="subtitle">Ctrl+Z Therapy for Modern Existence</p>
         </div>
       </div>
 
-      <div class="phase-pill" id="phasePill">
-        <span class="phase-step active" data-phase="CUT">1. Disassemble</span>
-        <span class="phase-arrow">→</span>
-        <span class="phase-step" data-phase="REARRANGE">2. Rearrange</span>
-      </div>
+      <nav class="game-tabs" id="gameTabs" aria-label="Undo Games">
+        <button class="tab-btn active" data-game="picture">✂ Picture</button>
+        <button class="tab-btn" data-game="grammar">📝 Grammar</button>
+        <button class="tab-btn" data-game="code">💻 Code</button>
+        <button class="tab-btn" data-game="inbox">🔥 Inbox</button>
+        <button class="tab-btn" data-game="calendar">📅 Calendar</button>
+        <button class="tab-btn" data-game="budget">💸 Budget</button>
+        <button class="tab-btn" data-game="uihell">🍪 UI Hell</button>
+        <button class="tab-btn" data-game="diet">🍕 Diet</button>
+        <button class="tab-btn" data-game="alarm">⏰ Alarm</button>
+        <button class="tab-btn" data-game="thoughts">🧠 Overthinking</button>
+      </nav>
 
-      <div class="stats-group">
-        <div class="stat-box">
-          <span class="stat-label">Pieces</span>
-          <span class="stat-value" id="statPieces">1</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Assembled</span>
-          <span class="stat-value" id="statProgress">0%</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Time</span>
-          <span class="stat-value" id="statTime">00:00</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">Moves</span>
-          <span class="stat-value" id="statMoves">0</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Workbench Canvas -->
-    <main class="workbench-wrap">
-      <canvas id="gameCanvas"></canvas>
-
-      <!-- Floating Instruction Banner -->
-      <div class="hint-banner" id="hintBanner">
-        Drag across the picture to slice it into puzzle pieces (at least 4 pieces).
-      </div>
-
-      <!-- Victory Overlay -->
-      <div class="modal-overlay hidden" id="victoryModal">
-        <div class="modal-card victory-card">
-          <div class="victory-badge">MISSION COMPLETE</div>
-          <h2>Picture Restored!</h2>
-          <p class="victory-sub">You disassembled and reassembled the entire artwork.</p>
-          <div class="victory-stats">
-            <div>
-              <span class="v-label">Pieces</span>
-              <span class="v-val" id="winPieces">0</span>
-            </div>
-            <div>
-              <span class="v-label">Time</span>
-              <span class="v-val" id="winTime">00:00</span>
-            </div>
-            <div>
-              <span class="v-label">Moves</span>
-              <span class="v-val" id="winMoves">0</span>
-            </div>
-          </div>
-          <div class="modal-actions">
-            <button class="btn btn-secondary" id="btnReplaySame">Play Same Picture</button>
-            <button class="btn btn-primary" id="btnNextPicture">Next Picture</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Picture Picker Modal -->
-      <div class="modal-overlay hidden" id="galleryModal">
-        <div class="modal-card gallery-card">
-          <div class="modal-header">
-            <h2>Choose a Picture</h2>
-            <button class="icon-btn" id="btnCloseGallery" aria-label="Close">✕</button>
-          </div>
-          <div class="gallery-grid" id="galleryGrid"></div>
-          <div class="gallery-footer">
-            <label class="btn btn-primary upload-label">
-              Upload Your Own Image
-              <input type="file" id="imageUpload" accept="image/*" hidden />
-            </label>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- Bottom Action Dock -->
-    <footer class="control-dock">
-      <div class="dock-left">
-        <button class="btn btn-secondary" id="btnGallery">🖼 Pictures</button>
-        <button class="btn btn-secondary" id="btnUndoCut" title="Undo last slice">↩ Undo Cut</button>
-        <button class="btn btn-secondary" id="btnReset">↺ Reset</button>
-      </div>
-
-      <div class="dock-center">
-        <button class="btn btn-primary btn-cta" id="btnStartRearrange" disabled>
-          Scatter &amp; Rearrange (Need 4+ pieces)
-        </button>
-      </div>
-
-      <div class="dock-right">
-        <button class="btn btn-toggle active" id="btnGuide" title="Show faint target outline">
-          👁 Ghost Guide
-        </button>
-        <button class="btn btn-toggle" id="btnRotateMode" title="Shuffle with 90° rotations (R or Right-Click to rotate)">
-          ↻ Rotation: Off
-        </button>
-        <button class="btn btn-toggle active" id="btnSound" title="Toggle sound effects">
+      <div class="hud-right">
+        <button class="btn btn-toggle active" id="btnGlobalSound" title="Toggle sound effects">
           🔊 Sound
         </button>
       </div>
-    </footer>
+    </header>
+
+    <!-- Game Views Container -->
+    <main class="arcade-stage" id="arcadeStage">
+      <!-- GAME 1: UNDO THE PICTURE -->
+      <section class="game-view active" id="view-picture">
+        <div class="sub-hud">
+          <div class="phase-pill" id="phasePill">
+            <span class="phase-step active" data-phase="CUT">1. Disassemble</span>
+            <span class="phase-arrow">→</span>
+            <span class="phase-step" data-phase="REARRANGE">2. Rearrange</span>
+          </div>
+          <div class="stats-group">
+            <div class="stat-box">
+              <span class="stat-label">Pieces</span>
+              <span class="stat-value" id="statPieces">1</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Assembled</span>
+              <span class="stat-value" id="statProgress">0%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Time</span>
+              <span class="stat-value" id="statTime">00:00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Moves</span>
+              <span class="stat-value" id="statMoves">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench-wrap">
+          <canvas id="gameCanvas"></canvas>
+          <div class="hint-banner" id="hintBanner">
+            Drag across the picture to slice it into puzzle pieces (at least 4 pieces).
+          </div>
+
+          <!-- Victory Overlay -->
+          <div class="modal-overlay hidden" id="victoryModal">
+            <div class="modal-card victory-card">
+              <div class="victory-badge">CTRL+Z SUCCESSFUL</div>
+              <h2>Picture Restored!</h2>
+              <p class="victory-sub">You destroyed art just to put it back together. Truly therapeutic.</p>
+              <div class="victory-stats">
+                <div>
+                  <span class="v-label">Pieces</span>
+                  <span class="v-val" id="winPieces">0</span>
+                </div>
+                <div>
+                  <span class="v-label">Time</span>
+                  <span class="v-val" id="winTime">00:00</span>
+                </div>
+                <div>
+                  <span class="v-label">Moves</span>
+                  <span class="v-val" id="winMoves">0</span>
+                </div>
+              </div>
+              <div class="modal-actions">
+                <button class="btn btn-secondary" id="btnReplaySame">Destroy Again</button>
+                <button class="btn btn-primary" id="btnNextPicture">Next Victim</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Picture Picker Modal -->
+          <div class="modal-overlay hidden" id="galleryModal">
+            <div class="modal-card gallery-card">
+              <div class="modal-header">
+                <h2>Choose a Picture to Ruin</h2>
+                <button class="icon-btn" id="btnCloseGallery" aria-label="Close">✕</button>
+              </div>
+              <div class="gallery-grid" id="galleryGrid"></div>
+              <div class="gallery-footer">
+                <label class="btn btn-primary upload-label">
+                  Upload Your Own Image
+                  <input type="file" id="imageUpload" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="control-dock">
+          <div class="dock-left">
+            <button class="btn btn-secondary" id="btnGallery">🖼 Pictures</button>
+            <button class="btn btn-secondary" id="btnUndoCut" title="Undo last slice">↩ Undo Cut</button>
+            <button class="btn btn-secondary" id="btnReset">↺ Reset</button>
+          </div>
+          <div class="dock-center">
+            <button class="btn btn-primary btn-cta" id="btnStartRearrange" disabled>
+              Scatter &amp; Rearrange (Need 4+ pieces)
+            </button>
+          </div>
+          <div class="dock-right">
+            <button class="btn btn-toggle active" id="btnGuide">👁 Ghost Guide</button>
+            <button class="btn btn-toggle" id="btnRotateMode">↻ Rotation: Off</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- GAME 2: UNDO THE GRAMMAR -->
+      <section class="game-view" id="view-grammar"></section>
+
+      <!-- GAME 3: UNDO THE CODE -->
+      <section class="game-view" id="view-code"></section>
+
+      <!-- GAME 4: UNDO THE INBOX -->
+      <section class="game-view" id="view-inbox"></section>
+
+      <!-- GAMES 5-10 -->
+      <section class="game-view" id="view-calendar"></section>
+      <section class="game-view" id="view-budget"></section>
+      <section class="game-view" id="view-uihell"></section>
+      <section class="game-view" id="view-diet"></section>
+      <section class="game-view" id="view-alarm"></section>
+      <section class="game-view" id="view-thoughts"></section>
+    </main>
   </div>
 
-  <script type="module" src="src/game.js"></script>
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>

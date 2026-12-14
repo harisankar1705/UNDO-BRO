@@ -14,7 +14,7 @@ const MIN_PIECES_TO_REARRANGE = 4;
 const SNAP_DISTANCE = 18;
 const MIN_PIECE_AREA = 1100;
 
-class UndoMissionGame {
+export class UndoPictureGame {
   constructor() {
     this.canvas = document.getElementById('gameCanvas');
     this.ctx = this.canvas.getContext('2d');
@@ -32,7 +32,6 @@ class UndoMissionGame {
     this.btnStartRearrange = document.getElementById('btnStartRearrange');
     this.btnGuide = document.getElementById('btnGuide');
     this.btnRotateMode = document.getElementById('btnRotateMode');
-    this.btnSound = document.getElementById('btnSound');
     this.btnGallery = document.getElementById('btnGallery');
 
     this.victoryModal = document.getElementById('victoryModal');
@@ -154,12 +153,6 @@ class UndoMissionGame {
       this.rotationEnabled = !this.rotationEnabled;
       this.btnRotateMode.classList.toggle('active', this.rotationEnabled);
       this.btnRotateMode.textContent = `↻ Rotation: ${this.rotationEnabled ? 'On' : 'Off'}`;
-    });
-
-    this.btnSound.addEventListener('click', () => {
-      sfx.enabled = !sfx.enabled;
-      this.btnSound.classList.toggle('active', sfx.enabled);
-      this.btnSound.textContent = sfx.enabled ? '🔊 Sound' : '🔇 Muted';
     });
 
     this.btnGallery.addEventListener('click', () => {
@@ -917,8 +910,7 @@ class UndoMissionGame {
       }
     }
   }
+  onShow() {
+    this._resize();
+  }
 }
-
-window.addEventListener('DOMContentLoaded', () => {
-  new UndoMissionGame();
-});
