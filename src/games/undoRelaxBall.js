@@ -275,44 +275,40 @@ export class UndoRelaxBallGame {
       if (k.undone) continue;
       const bobY = k.y + Math.sin(t * 1.8 + k.phase) * 6;
       ctx.save();
-      ctx.fillStyle = '#ffd43b';
-      ctx.strokeStyle = '#09090b';
-      ctx.lineWidth = 2.5;
-      ctx.shadowColor = '#09090b';
-      ctx.shadowOffsetX = 3;
-      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = '#ff2442';
+      ctx.shadowColor = 'rgba(255, 36, 66, 0.35)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 6;
       ctx.beginPath();
       ctx.arc(k.x, bobY, k.r, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
 
       ctx.shadowColor = 'transparent';
-      ctx.fillStyle = '#09090b';
+      ctx.fillStyle = '#172554';
       ctx.font = '800 11px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(k.label, k.x, bobY + k.r + 15);
+      ctx.fillText(k.label, k.x, bobY + k.r + 16);
       ctx.restore();
     }
 
-    // Soft Neobrutalist Relaxing Ball
+    // Soft Maximalist Relaxing Ball
     ctx.save();
     ctx.translate(this.orb.x, this.orb.y);
     ctx.scale(this.orb.squishX * breathScale * 0.96, this.orb.squishY * breathScale * 0.96);
 
-    ctx.shadowColor = '#09090b';
-    ctx.shadowOffsetX = 6;
-    ctx.shadowOffsetY = 6;
+    ctx.shadowColor = 'rgba(29, 78, 216, 0.35)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 12;
     const grad = ctx.createRadialGradient(-20, -20, 10, 0, 0, this.orb.r);
-    grad.addColorStop(0, '#ffd6e5');
-    grad.addColorStop(0.6, '#ff7aa8');
+    grad.addColorStop(0, '#ffb3cd');
+    grad.addColorStop(0.55, '#ff4d8d');
     grad.addColorStop(1, '#1d4ed8');
     ctx.fillStyle = grad;
-    ctx.strokeStyle = '#09090b';
-    ctx.lineWidth = 3.5;
     ctx.beginPath();
     ctx.arc(0, 0, this.orb.r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.stroke();
 
     ctx.shadowColor = 'transparent';
     ctx.fillStyle = '#ffffff';

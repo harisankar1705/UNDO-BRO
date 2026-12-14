@@ -798,8 +798,8 @@ export class UndoPictureGame {
 
     // Draw target frame
     ctx.save();
-    ctx.strokeStyle = this.phase === 'SOLVED' ? '#16a34a' : '#09090b';
-    ctx.lineWidth = this.phase === 'SOLVED' ? 4 : 3;
+    ctx.strokeStyle = this.phase === 'SOLVED' ? '#ff2442' : '#1d4ed8';
+    ctx.lineWidth = this.phase === 'SOLVED' ? 4 : 2.5;
     ctx.setLineDash(this.phase === 'CUT' || this.phase === 'SOLVED' ? [] : [10, 6]);
     ctx.strokeRect(this.frameLeft - 1, this.frameTop - 1, this.frameW + 2, this.frameH + 2);
     ctx.restore();
@@ -845,10 +845,10 @@ export class UndoPictureGame {
     ctx.rotate(p.rotation);
 
     if (this.phase === 'REARRANGE') {
-      ctx.shadowColor = isDragged ? '#1d4ed8' : '#09090b';
-      ctx.shadowBlur = 0;
-      ctx.shadowOffsetX = isDragged ? 6 : 4;
-      ctx.shadowOffsetY = isDragged ? 6 : 4;
+      ctx.shadowColor = isDragged ? 'rgba(29, 78, 216, 0.38)' : 'rgba(255, 77, 141, 0.28)';
+      ctx.shadowBlur = isDragged ? 22 : 12;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = isDragged ? 10 : 5;
     }
 
     // Polygon path in centroid-centered coordinates
@@ -866,15 +866,15 @@ export class UndoPictureGame {
     ctx.drawImage(this.displayCanvas, -p.centroid.x, -p.centroid.y);
     ctx.restore();
 
-    // Crisp Neobrutalist edge stroke
+    // Soft Maximalist edge stroke
     ctx.shadowColor = 'transparent';
     if (this.phase !== 'SOLVED') {
-      ctx.lineWidth = isDragged || isHovered ? 3 : 2;
+      ctx.lineWidth = isDragged || isHovered ? 3 : 1.8;
       ctx.strokeStyle = isDragged
         ? '#1d4ed8'
         : isHovered
-          ? '#ff2e2e'
-          : '#09090b';
+          ? '#ff2442'
+          : 'rgba(29, 78, 216, 0.45)';
       ctx.stroke();
     }
 
