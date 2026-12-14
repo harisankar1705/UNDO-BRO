@@ -83,6 +83,12 @@ window.addEventListener('DOMContentLoaded', () => {
     ropehero: new UndoRopeHeroGame(document.getElementById('view-ropehero'), () => missions.complete('ropehero')),
   };
 
+  window.addEventListener('message', (e) => {
+    if (e.data?.type === 'lanternroot-won') {
+      missions.complete('lanternroot');
+    }
+  });
+
   const hubRoot = document.getElementById('view-hub');
   function renderHub() {
     const doneSet = missions.completed;

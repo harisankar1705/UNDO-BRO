@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanternroot</title>
+<meta name="claude:search" content="Lanternroot is a block-world digging game. Guide a little lantern robot underground, collect 20 crystals before the light runs out, gather glowmoss to refuel and avoid magma. Play with arrow keys, WASD or taps.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#dcefe9;--ink:#17303a;--btn:#f2a93b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c26;--ink:#e6f3ee}}
+:root[data-theme=dark]{--bg:#0f1c26;--ink:#e6f3ee}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}
+header{width:100%;max-width:640px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:1.6rem}
+#wrap{flex:1;min-height:0;width:100%;max-width:640px;position:relative}
+canvas{width:100%;height:100%;display:block;border-radius:12px;touch-action:none;cursor:pointer}
+#msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0b141ccc;color:#fff;border-radius:12px}
+#msg[hidden]{display:none}
+button{font:700 1.1rem Fredoka,system-ui,sans-serif;background:var(--btn);color:#22160a;border:0;border-radius:10px;padding:12px 28px;cursor:pointer}
+p{margin:6px 0 14px;max-width:34ch}
+</style>
+</head>
+<body>
+<header><h1>Lanternroot</h1><div id="hud" aria-live="polite"></div></header>
+<div id="wrap">
+<canvas id="c" aria-label="Game board"></canvas>
+<div id="msg"><h2 id="title">Find 20 crystals</h2><p id="text">Every dig uses light. Glowmoss refills it, magma burns it. Use arrow keys, WASD, or tap beside your robot.</p><button id="go">Start digging</button></div>
+</div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),$=id=>document.getElementById(id);
+const COLS=9,GOAL=20;
+let world,me,light,gems,depth,playing=false,T=40,W=0,H=0,cam=0,bits=[],best=0;
+try{best=+localStorage.getItem('lr-best')||0}catch(e){}
+
+function rand(x,y,s){const n=Math.sin(x*127.1+y*311.7+s)*43758.5453;return n-Math.floor(n)}
+let seed=1;
+function cell(x,y){
+  const k=x+','+y;
+  if(!(k in world)){
+    const r=rand(x,y,seed);
+    world[k]=y<0?'air':r<.11?'gem':r<.18?'moss':r<.18+Math.min(.16,y/300)?'magma':'rock';
+  }
+  return world[k];
+}
+function reset(){
+  seed=Math.random()*999;world={};me={x:4,y:-1,px:4,py:-1};
+  light=100;gems=0;depth=0;bits=[];cam=-3;playing=true;$('msg').hidden=true;hud();
+}
+function hud(){$('hud').textContent=`Crystals ${gems}/${GOAL}   Light ${Math.max(0,Math.ceil(light))}%   Depth ${depth} m   Best ${best}`}
+function move(dx,dy){
+  if(!playing)return;
+  const x=me.x+dx,y=me.y+dy;
+  if(x<0||x>=COLS||y<-1)return;
+  const c=cell(x,y);
+  light-=c==='air'?.3:1.6;
+  if(c==='gem'){gems++;burst(x,y,'#7ff6ff')}
+  else if(c==='moss'){light=Math.min(100,light+18);burst(x,y,'#b8ff6a')}
+  else if(c==='magma'){light-=14;burst(x,y,'#ff7a3d')}
+  else if(c==='rock')burst(x,y,'#c9a27c');
+  world[x+','+y]='air';me.x=x;me.y=y;depth=Math.max(depth,y+1);
+  if(gems>=GOAL)end(true);else if(light<=0)end(false);
+  hud();
+}
+function end(won){
+  playing=false;
+  if(gems>best){best=gems;try{localStorage.setItem('lr-best',best)}catch(e){}}
+  $('title').textContent=won?'You lit up the deep!':'Your lantern went out';
+  $('text').textContent=`${gems} crystals, ${depth} m deep.`;
+  $('go').textContent='Play again';$('msg').hidden=false;
+}
+function burst(x,y,col){for(let i=0;i<14;i++)bits.push({x:x+.5,y:y+.5,vx:(Math.random()-.5)*.12,vy:(Math.random()-.7)*.12,a:1,col})}
+function resize(){
+  const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);T=W/COLS;
+}
+function box(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+function drawCell(x,y,sx,sy){
+  const c=cell(x,y);
+  if(c==='air'){if(y>=0)box(sx,sy,T+1,T+1,'#14222e');return}
+  const layer=y<8?['#8a5a3c','#a8734c']:y<20?['#56697a','#6d8294']:['#3d3352','#52466b'];
+  box(sx,sy,T+1,T+1,layer[0]);
+  for(let i=0;i<6;i++)box(sx+rand(x,y,i)*T*.8,sy+rand(y,x,i+9)*T*.8,T*.18,T*.14,layer[1]);
+  box(sx,sy,T,T*.08,'#ffffff22');box(sx,sy+T*.9,T,T*.1,'#00000044');
+  if(y===0){box(sx,sy,T+1,T*.22,'#5fbf5a');box(sx+T*.15,sy+T*.2,T*.14,T*.14,'#5fbf5a')}
+  if(c==='gem'){
+    g.fillStyle='#7ff6ff';g.beginPath();g.moveTo(sx+T*.5,sy+T*.15);g.lineTo(sx+T*.78,sy+T*.5);g.lineTo(sx+T*.5,sy+T*.85);g.lineTo(sx+T*.22,sy+T*.5);g.fill();
+    box(sx+T*.4,sy+T*.35,T*.1,T*.2,'#fff');
+  }
+  if(c==='moss')for(let i=0;i<7;i++)box(sx+rand(i,x,y)*T*.75,sy+rand(i,y,x)*T*.75,T*.2,T*.2,'#b8ff6a');
+  if(c==='magma'){box(sx+T*.1,sy+T*.3,T*.8,T*.14,'#ff7a3d');box(sx+T*.35,sy+T*.4,T*.14,T*.45,'#ffc14d')}
+}
+function frame(){
+  if(world){
+    me.px+=(me.x-me.px)*.3;me.py+=(me.y-me.py)*.3;
+    cam+=(me.py-H/T*.42-cam)*.12;
+    const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#79c8e8');sky.addColorStop(1,'#ffe2a8');
+    g.fillStyle=sky;g.fillRect(0,0,W,H);
+    for(let y=Math.max(-1,Math.floor(cam));y<cam+H/T+1;y++)
+      for(let x=0;x<COLS;x++)drawCell(x,y,x*T,(y-cam)*T);
+    const mx=(me.px+.5)*T,my=(me.py-cam+.5)*T;
+    if(me.y>1){
+      const rad=T*(1.8+light/100*4);
+      const dark=g.createRadialGradient(mx,my,T,mx,my,rad);
+      dark.addColorStop(0,'#05080d00');dark.addColorStop(1,'#05080df2');
+      g.fillStyle=dark;g.fillRect(0,0,W,H);
+    }
+    box(mx-T*.32,my-T*.3,T*.64,T*.56,'#f2a93b');
+    box(mx-T*.22,my-T*.18,T*.44,T*.22,'#17303a');
+    box(mx-T*.14,my-T*.13,T*.09,T*.1,'#fff');box(mx+T*.06,my-T*.13,T*.09,T*.1,'#fff');
+    box(mx-T*.28,my+T*.26,T*.18,T*.14,'#6b4a1c');box(mx+T*.1,my+T*.26,T*.18,T*.14,'#6b4a1c');
+    box(mx-T*.04,my-T*.46,T*.08,T*.16,'#6b4a1c');box(mx-T*.09,my-T*.52,T*.18,T*.12,'#fff3b0');
+    bits=bits.filter(b=>b.a>0);
+    for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.006;b.a-=.03;g.globalAlpha=Math.max(0,b.a);box(b.x*T,(b.y-cam)*T,T*.12,T*.12,b.col)}
+    g.globalAlpha=1;
+  }
+  requestAnimationFrame(frame);
+}
+const KEYS={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
+addEventListener('keydown',e=>{const k=KEYS[e.key.toLowerCase()];if(k&&playing){e.preventDefault();move(...k)}});
+cv.addEventListener('pointerdown',e=>{
+  if(!playing)return;
+  const r=cv.getBoundingClientRect(),dx=e.clientX-r.left-(me.px+.5)*T,dy=e.clientY-r.top-(me.py-cam+.5)*T;
+  Math.abs(dx)>Math.abs(dy)?move(Math.sign(dx),0):move(0,Math.sign(dy));
+});
+$('go').onclick=reset;
+new ResizeObserver(resize).observe(cv);
+reset();playing=false;$('msg').hidden=false;hud();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

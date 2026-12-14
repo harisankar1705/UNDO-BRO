@@ -65,6 +65,7 @@ function move(dx,dy){
 }
 function end(won){
   playing=false;
+  if(won){try{window.parent.postMessage({type:'lanternroot-won'},'*')}catch(e){}}
   if(gems>best){best=gems;try{localStorage.setItem('lr-best',best)}catch(e){}}
   $('title').textContent=won?'You lit up the deep!':'Your lantern went out';
   $('text').textContent=`${gems} crystals, ${depth} m deep.`;
