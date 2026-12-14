@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNDO MISSION — Slice &amp; Rearrange Puzzle</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">✂</span>
+        <div>
+          <h1>UNDO MISSION</h1>
+          <p class="subtitle">Disassemble &amp; Rearrange</p>
+        </div>
+      </div>
+
+      <div class="phase-pill" id="phasePill">
+        <span class="phase-step active" data-phase="CUT">1. Disassemble</span>
+        <span class="phase-arrow">→</span>
+        <span class="phase-step" data-phase="REARRANGE">2. Rearrange</span>
+      </div>
+
+      <div class="stats-group">
+        <div class="stat-box">
+          <span class="stat-label">Pieces</span>
+          <span class="stat-value" id="statPieces">1</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Assembled</span>
+          <span class="stat-value" id="statProgress">0%</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="statTime">00:00</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Moves</span>
+          <span class="stat-value" id="statMoves">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workbench Canvas -->
+    <main class="workbench-wrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- Floating Instruction Banner -->
+      <div class="hint-banner" id="hintBanner">
+        Drag across the picture to slice it into puzzle pieces (at least 4 pieces).
+      </div>
+
+      <!-- Victory Overlay -->
+      <div class="modal-overlay hidden" id="victoryModal">
+        <div class="modal-card victory-card">
+          <div class="victory-badge">MISSION COMPLETE</div>
+          <h2>Picture Restored!</h2>
+          <p class="victory-sub">You disassembled and reassembled the entire artwork.</p>
+          <div class="victory-stats">
+            <div>
+              <span class="v-label">Pieces</span>
+              <span class="v-val" id="winPieces">0</span>
+            </div>
+            <div>
+              <span class="v-label">Time</span>
+              <span class="v-val" id="winTime">00:00</span>
+            </div>
+            <div>
+              <span class="v-label">Moves</span>
+              <span class="v-val" id="winMoves">0</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn btn-secondary" id="btnReplaySame">Play Same Picture</button>
+            <button class="btn btn-primary" id="btnNextPicture">Next Picture</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Picture Picker Modal -->
+      <div class="modal-overlay hidden" id="galleryModal">
+        <div class="modal-card gallery-card">
+          <div class="modal-header">
+            <h2>Choose a Picture</h2>
+            <button class="icon-btn" id="btnCloseGallery" aria-label="Close">✕</button>
+          </div>
+          <div class="gallery-grid" id="galleryGrid"></div>
+          <div class="gallery-footer">
+            <label class="btn btn-primary upload-label">
+              Upload Your Own Image
+              <input type="file" id="imageUpload" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Action Dock -->
+    <footer class="control-dock">
+      <div class="dock-left">
+        <button class="btn btn-secondary" id="btnGallery">🖼 Pictures</button>
+        <button class="btn btn-secondary" id="btnUndoCut" title="Undo last slice">↩ Undo Cut</button>
+        <button class="btn btn-secondary" id="btnReset">↺ Reset</button>
+      </div>
+
+      <div class="dock-center">
+        <button class="btn btn-primary btn-cta" id="btnStartRearrange" disabled>
+          Scatter &amp; Rearrange (Need 4+ pieces)
+        </button>
+      </div>
+
+      <div class="dock-right">
+        <button class="btn btn-toggle active" id="btnGuide" title="Show faint target outline">
+          👁 Ghost Guide
+        </button>
+        <button class="btn btn-toggle" id="btnRotateMode" title="Shuffle with 90° rotations (R or Right-Click to rotate)">
+          ↻ Rotation: Off
+        </button>
+        <button class="btn btn-toggle active" id="btnSound" title="Toggle sound effects">
+          🔊 Sound
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
