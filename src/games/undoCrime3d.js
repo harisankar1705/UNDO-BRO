@@ -65,6 +65,7 @@ export class UndoCrime3DGame {
     this.camPos = { x: 0, y: 1.65, z: 3.8 };
     this.joyVec = { x: 0, y: 0 };
     this.lookDrag = null;
+    this.grappleTarget = null;
     this.clueMeshes = [];
     this.clockTime = 0;
 
@@ -195,32 +196,57 @@ export class UndoCrime3DGame {
     }
   }
 
+  _makeCanvasTexture(drawFn, size = 256, repeatX = 1, repeatY = 1) {
+    const THREE = this.THREE;
+    const c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    drawFn(c.getContext('2d'), size);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(repeatX, repeatY);
+    return tex;
+  }
+
   _initScene() {
     const THREE = this.THREE;
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(0x141024);
-    this.scene.fog = new THREE.FogExp2(0x141024, 0.045);
+    this.scene.background = new THREE.Color(0x0b0818);
+    this.scene.fog = new THREE.FogExp2(0x0b0818, 0.04);
 
-    this.camera = new THREE.PerspectiveCamera(62, 1, 0.1, 50);
+    this.camera = new THREE.PerspectiveCamera(64, 1, 0.1, 60);
     this.camera.rotation.order = 'YXZ';
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.15;
     this.elMount.appendChild(this.renderer.domElement);
 
-    // Lighting
-    const ambient = new THREE.AmbientLight(0xffd6e5, 0.55);
-    this.scene.add(ambient);
+    // Cinematic Hemisphere + Chandelier + Neon Rim Lighting
+    const hemi = new THREE.HemisphereLight(0xffb3cd, 0x1e1b4b, 0.65);
+    this.scene.add(hemi);
 
-    const mainLight = new THREE.PointLight(0xffe6a3, 1.4, 18);
-    mainLight.position.set(0, 3.6, 0);
-    mainLight.castShadow = true;
-    this.scene.add(mainLight);
+    const chandelier = new THREE.PointLight(0xffe6a3, 1.8, 18);
+    chandelier.position.set(0, 3.65, 0);
+    chandelier.castShadow = true;
+    this.scene.add(chandelier);
 
-    const accentLight = new THREE.PointLight(0xff2e93, 0.85, 12);
-    accentLight.position.set(-3.5, 2.4, -2.5);
-    this.scene.add(accentLight);
+    const neonPink = new THREE.PointLight(0xff2e93, 1.4, 14);
+    neonPink.position.set(-4.2, 2.5, -3.2);
+    this.scene.add(neonPink);
+
+    const neonCyan = new THREE.PointLight(0x00e676, 1.1, 14);
+    neonCyan.position.set(4.2, 2.5, 2.5);
+    this.scene.add(neonCyan);
+
+    // Detective Flashlight attached to camera
+    this.flashlight = new THREE.SpotLight(0xfff5cc, 2.2, 16, Math.PI / 5, 0.45, 1.2);
+    this.flashlight.castShadow = true;
+    this.scene.add(this.flashlight);
+    this.scene.add(this.flashlight.target);
 
     this._buildHouse();
     this._resize();
@@ -228,10 +254,44 @@ export class UndoCrime3DGame {
 
   _buildHouse() {
     const THREE = this.THREE;
-    const addBox = (w, h, d, x, y, z, color, rough = 0.7) => {
+
+    const woodTex = this._makeCanvasTexture((ctx, s) => {
+      ctx.fillStyle = '#3c2415';
+      ctx.fillRect(0, 0, s, s);
+      ctx.strokeStyle = '#24130a';
+      ctx.lineWidth = 3;
+      for (let y = 0; y < s; y += 32) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(s, y);
+        ctx.stroke();
+      }
+    }, 256, 4, 4);
+
+    const rugTex = this._makeCanvasTexture((ctx, s) => {
+      ctx.fillStyle = '#831843';
+      ctx.fillRect(0, 0, s, s);
+      ctx.strokeStyle = '#ffe600';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(18, 18, s - 36, s - 36);
+      ctx.strokeStyle = '#ff7eb6';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(38, 38, s - 76, s - 76);
+    }, 256, 1, 1);
+
+    const wallTex = this._makeCanvasTexture((ctx, s) => {
+      ctx.fillStyle = '#1f1638';
+      ctx.fillRect(0, 0, s, s);
+      ctx.fillStyle = 'rgba(255, 46, 147, 0.08)';
+      for (let x = 0; x < s; x += 32) {
+        ctx.fillRect(x, 0, 4, s);
+      }
+    }, 256, 4, 2);
+
+    const addBox = (w, h, d, x, y, z, matOpts) => {
       const mesh = new THREE.Mesh(
         new THREE.BoxGeometry(w, h, d),
-        new THREE.MeshStandardMaterial({ color, roughness: rough })
+        new THREE.MeshStandardMaterial(matOpts)
       );
       mesh.position.set(x, y, z);
       mesh.castShadow = true;
@@ -240,40 +300,56 @@ export class UndoCrime3DGame {
       return mesh;
     };
 
-    // Floor & Ceiling
-    addBox(11, 0.2, 10, 0, -0.1, 0, 0x3b2d4a, 0.85);
-    addBox(11, 0.2, 10, 0, 4.1, 0, 0x1e162b, 0.9);
+    // Textured Floor, Ceiling, Walls, Rug
+    addBox(11, 0.2, 10, 0, -0.1, 0, { map: woodTex, roughness: 0.65 });
+    addBox(11, 0.2, 10, 0, 4.1, 0, { color: 0x160f29, roughness: 0.9 });
+    addBox(11, 4, 0.3, 0, 2, -5, { map: wallTex, roughness: 0.8 });
+    addBox(11, 4, 0.3, 0, 2, 5, { map: wallTex, roughness: 0.8 });
+    addBox(0.3, 4, 10, -5.5, 2, 0, { map: wallTex, roughness: 0.8 });
+    addBox(0.3, 4, 10, 5.5, 2, 0, { map: wallTex, roughness: 0.8 });
+    addBox(4.4, 0.03, 3.4, -0.8, 0.02, 1.4, { map: rugTex, roughness: 0.9 });
 
-    // Outer Walls
-    addBox(11, 4, 0.3, 0, 2, -5, 0x2c223d);
-    addBox(11, 4, 0.3, 0, 2, 5, 0x2c223d);
-    addBox(0.3, 4, 10, -5.5, 2, 0, 0x271e36);
-    addBox(0.3, 4, 10, 5.5, 2, 0, 0x271e36);
+    // Glowing City Skyline Window on Back Wall
+    addBox(3.4, 1.8, 0.08, 0, 2.3, -4.82, {
+      color: 0x38bdf8,
+      emissive: 0x1d4ed8,
+      emissiveIntensity: 0.9,
+      roughness: 0.2,
+    });
 
-    // Rug in center
-    addBox(4.2, 0.03, 3.2, -0.8, 0.02, 1.4, 0x9d174d, 0.95);
+    // Chandelier
+    addBox(0.6, 0.15, 0.6, 0, 3.85, 0, {
+      color: 0xffe600,
+      emissive: 0xffe600,
+      emissiveIntensity: 0.9,
+    });
 
-    // Sofa (left)
-    addBox(2.4, 0.55, 1.0, -3.5, 0.28, -1.4, 0x4c1d95);
-    addBox(2.4, 0.65, 0.25, -3.5, 0.72, -1.8, 0x5b21b6);
+    // Detailed Sofa (left)
+    addBox(2.5, 0.5, 1.0, -3.5, 0.25, -1.4, { color: 0x6d28d9, roughness: 0.7 });
+    addBox(2.5, 0.65, 0.25, -3.5, 0.72, -1.8, { color: 0x5b21b6, roughness: 0.7 });
+    addBox(0.25, 0.45, 1.0, -4.65, 0.55, -1.4, { color: 0x7c3aed });
+    addBox(0.25, 0.45, 1.0, -2.35, 0.55, -1.4, { color: 0x7c3aed });
 
     // Coffee table (center)
-    addBox(1.8, 0.1, 1.0, 0, 0.62, 0.2, 0x78350f, 0.5);
-    addBox(0.1, 0.6, 0.1, -0.75, 0.3, -0.2, 0x451a03);
-    addBox(0.1, 0.6, 0.1, 0.75, 0.3, -0.2, 0x451a03);
-    addBox(0.1, 0.6, 0.1, -0.75, 0.3, 0.6, 0x451a03);
-    addBox(0.1, 0.6, 0.1, 0.75, 0.3, 0.6, 0x451a03);
+    addBox(1.8, 0.1, 1.0, 0, 0.62, 0.2, { color: 0x92400e, roughness: 0.35, metalness: 0.15 });
+    addBox(0.1, 0.6, 0.1, -0.75, 0.3, -0.2, { color: 0x451a03 });
+    addBox(0.1, 0.6, 0.1, 0.75, 0.3, -0.2, { color: 0x451a03 });
+    addBox(0.1, 0.6, 0.1, -0.75, 0.3, 0.6, { color: 0x451a03 });
+    addBox(0.1, 0.6, 0.1, 0.75, 0.3, 0.6, { color: 0x451a03 });
 
-    // Study Desk (right)
-    addBox(2.2, 0.12, 1.1, 3.4, 0.8, -1.9, 0x92400e, 0.5);
-    addBox(0.15, 0.8, 1.0, 2.45, 0.4, -1.9, 0x451a03);
-    addBox(0.15, 0.8, 1.0, 4.35, 0.4, -1.9, 0x451a03);
+    // Study Desk + Glowing Monitor (right)
+    addBox(2.2, 0.12, 1.1, 3.4, 0.8, -1.9, { color: 0x92400e, roughness: 0.4 });
+    addBox(0.15, 0.8, 1.0, 2.45, 0.4, -1.9, { color: 0x451a03 });
+    addBox(0.15, 0.8, 1.0, 4.35, 0.4, -1.9, { color: 0x451a03 });
+    addBox(0.85, 0.52, 0.06, 3.4, 1.18, -2.2, {
+      color: 0x0f172a,
+      emissive: 0x00e676,
+      emissiveIntensity: 0.55,
+    });
 
-    // Display Pedestal (back center)
-    addBox(0.9, 1.0, 0.9, 0, 0.5, -2.5, 0x334155, 0.4);
-
-    // Safe (back left)
-    addBox(1.0, 1.0, 0.9, -4.1, 0.5, -3.4, 0x1e293b, 0.35);
+    // Display Pedestal (back center) & Safe (back left)
+    addBox(0.95, 1.0, 0.95, 0, 0.5, -2.5, { color: 0x334155, roughness: 0.25, metalness: 0.6 });
+    addBox(1.0, 1.1, 0.95, -4.1, 0.55, -3.4, { color: 0x1e293b, roughness: 0.3, metalness: 0.75 });
   }
 
   _bindControls() {
@@ -281,6 +357,7 @@ export class UndoCrime3DGame {
     window.addEventListener('keydown', (e) => {
       this.keys.add(e.key.toLowerCase());
       if (e.key.toLowerCase() === 'e') this._inspectNearest();
+      if (e.key.toLowerCase() === 'g') this._grappleToNearest();
     });
     window.addEventListener('keyup', (e) => {
       this.keys.delete(e.key.toLowerCase());
@@ -423,6 +500,16 @@ export class UndoCrime3DGame {
     }
   }
 
+  _grappleToNearest() {
+    for (const item of this.clueMeshes) {
+      if (!this.foundClues.has(item.clue.id)) {
+        this.grappleTarget = { x: item.clue.pos[0], z: item.clue.pos[2] };
+        sfx.rotate();
+        break;
+      }
+    }
+  }
+
   _inspectNearest() {
     let best = null;
     let bestDist = 3.2;
@@ -538,9 +625,28 @@ export class UndoCrime3DGame {
       this.camPos.z = Math.max(-4.2, Math.min(4.2, this.camPos.z));
     }
 
+    if (this.grappleTarget) {
+      const dx = this.grappleTarget.x - this.camPos.x;
+      const dz = this.grappleTarget.z - this.camPos.z;
+      const d = Math.hypot(dx, dz);
+      if (d < 1.1) {
+        this.grappleTarget = null;
+      } else {
+        this.camPos.x += (dx / d) * 0.14;
+        this.camPos.z += (dz / d) * 0.14;
+      }
+    }
+
     const bob = len > 0.1 ? Math.sin(this.clockTime * 10) * 0.035 : 0;
     this.camera.position.set(this.camPos.x, this.camPos.y + bob, this.camPos.z);
     this.camera.rotation.set(this.pitch, this.yaw, 0);
+
+    // Aim Detective Flashlight along camera forward vector
+    if (this.flashlight && this.THREE) {
+      const dir = new this.THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation);
+      this.flashlight.position.copy(this.camera.position);
+      this.flashlight.target.position.copy(this.camera.position).add(dir.multiplyScalar(5));
+    }
 
     // Animate 3D clue crystals
     for (const m of this.clueMeshes) {

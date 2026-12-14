@@ -9,13 +9,14 @@ import { UndoMapGame } from './games/undoMap.js';
 import { UndoRelaxBallGame } from './games/undoRelaxBall.js';
 import { UndoRiddleGame } from './games/undoRiddle.js';
 import { UndoCrime3DGame } from './games/undoCrime3d.js';
+import { UndoRopeHeroGame } from './games/undoRopeHero.js';
 import { MissionManager, MISSION_META } from './missions.js';
 
 const HUB_GROUPS = [
   {
     title: '🌿 Relax & Mindful',
     desc: 'Calm your nervous system, breathe, and solve gentle puzzles.',
-    ids: ['relaxball', 'riddle', 'picture', 'thoughts'],
+    ids: ['ropehero', 'relaxball', 'riddle', 'picture', 'thoughts'],
   },
   {
     title: '🧭 Life & Clarity',
@@ -30,6 +31,7 @@ const HUB_GROUPS = [
 ];
 
 const GAME_ICONS = {
+  ropehero: '🕷️',
   crime3d: '🕵️',
   relaxball: '🫧',
   riddle: '🔮',
@@ -77,6 +79,7 @@ window.addEventListener('DOMContentLoaded', () => {
     relaxball: new UndoRelaxBallGame(document.getElementById('view-relaxball'), () => missions.complete('relaxball')),
     riddle: new UndoRiddleGame(document.getElementById('view-riddle'), () => missions.complete('riddle')),
     crime3d: new UndoCrime3DGame(document.getElementById('view-crime3d'), () => missions.complete('crime3d')),
+    ropehero: new UndoRopeHeroGame(document.getElementById('view-ropehero'), () => missions.complete('ropehero')),
   };
 
   const hubRoot = document.getElementById('view-hub');

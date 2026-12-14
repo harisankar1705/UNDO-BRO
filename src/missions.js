@@ -79,6 +79,13 @@ export const MISSION_META = {
     goal: 'Walk the 3D house, collect all 5 clues, and solve a mystery case.',
     lesson: 'Every messy mystery unravels when you inspect the details up close.',
   },
+  ropehero: {
+    icon: '🕷️',
+    category: 'relax',
+    title: 'Rope Hero',
+    goal: 'Swing across the city skyline and undo all 6 floating Stress Drones.',
+    lesson: 'Momentum beats gravity—and if you fall, you can always Ctrl+Z.',
+  },
 };
 
 const STORAGE_KEY = 'undo_mission_completed_v1';
