@@ -19,7 +19,11 @@
       </div>
 
       <nav class="game-tabs" id="gameTabs" aria-label="Undo Games">
-        <button class="tab-btn active" data-game="picture">✂ Picture</button>
+        <button class="tab-btn active" data-game="hub">🏠 All Games</button>
+        <button class="tab-btn" data-game="relaxball">🫧 Relax Ball</button>
+        <button class="tab-btn" data-game="riddle">🔮 Riddle Ball</button>
+        <button class="tab-btn" data-game="picture">✂ Picture</button>
+        <button class="tab-btn" data-game="map">🗺 Map</button>
         <button class="tab-btn" data-game="grammar">📝 Grammar</button>
         <button class="tab-btn" data-game="code">💻 Code</button>
         <button class="tab-btn" data-game="inbox">🔥 Inbox</button>
@@ -29,7 +33,6 @@
         <button class="tab-btn" data-game="diet">🍕 Diet</button>
         <button class="tab-btn" data-game="alarm">⏰ Alarm</button>
         <button class="tab-btn" data-game="thoughts">🧠 Overthinking</button>
-        <button class="tab-btn" data-game="map">🗺 Map</button>
       </nav>
 
       <div class="hud-right">
@@ -44,8 +47,11 @@
 
     <!-- Game Views Container -->
     <main class="arcade-stage" id="arcadeStage">
+      <!-- HUB LISTING -->
+      <section class="game-view active" id="view-hub"></section>
+
       <!-- GAME 1: UNDO THE PICTURE -->
-      <section class="game-view active" id="view-picture">
+      <section class="game-view" id="view-picture">
         <div class="sub-hud">
           <div class="phase-pill" id="phasePill">
             <span class="phase-step active" data-phase="CUT">1. Disassemble</span>
@@ -158,6 +164,8 @@
       <section class="game-view" id="view-alarm"></section>
       <section class="game-view" id="view-thoughts"></section>
       <section class="game-view" id="view-map"></section>
+      <section class="game-view" id="view-relaxball"></section>
+      <section class="game-view" id="view-riddle"></section>
     </main>
 
     <!-- Mission Control Modal -->

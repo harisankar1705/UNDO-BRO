@@ -798,9 +798,9 @@ export class UndoPictureGame {
 
     // Draw target frame
     ctx.save();
-    ctx.strokeStyle = this.phase === 'SOLVED' ? 'rgba(34, 197, 94, 0.75)' : 'rgba(148, 163, 184, 0.25)';
-    ctx.lineWidth = this.phase === 'SOLVED' ? 3 : 2;
-    ctx.setLineDash(this.phase === 'CUT' || this.phase === 'SOLVED' ? [] : [8, 6]);
+    ctx.strokeStyle = this.phase === 'SOLVED' ? '#16a34a' : '#09090b';
+    ctx.lineWidth = this.phase === 'SOLVED' ? 4 : 3;
+    ctx.setLineDash(this.phase === 'CUT' || this.phase === 'SOLVED' ? [] : [10, 6]);
     ctx.strokeRect(this.frameLeft - 1, this.frameTop - 1, this.frameW + 2, this.frameH + 2);
     ctx.restore();
 
@@ -845,9 +845,10 @@ export class UndoPictureGame {
     ctx.rotate(p.rotation);
 
     if (this.phase === 'REARRANGE') {
-      ctx.shadowColor = isDragged ? 'rgba(56, 189, 248, 0.45)' : 'rgba(0, 0, 0, 0.5)';
-      ctx.shadowBlur = isDragged ? 20 : 10;
-      ctx.shadowOffsetY = isDragged ? 8 : 4;
+      ctx.shadowColor = isDragged ? '#1d4ed8' : '#09090b';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = isDragged ? 6 : 4;
+      ctx.shadowOffsetY = isDragged ? 6 : 4;
     }
 
     // Polygon path in centroid-centered coordinates
@@ -865,15 +866,15 @@ export class UndoPictureGame {
     ctx.drawImage(this.displayCanvas, -p.centroid.x, -p.centroid.y);
     ctx.restore();
 
-    // Crisp edge stroke
+    // Crisp Neobrutalist edge stroke
     ctx.shadowColor = 'transparent';
     if (this.phase !== 'SOLVED') {
-      ctx.lineWidth = isDragged || isHovered ? 2.2 : 1.4;
+      ctx.lineWidth = isDragged || isHovered ? 3 : 2;
       ctx.strokeStyle = isDragged
-        ? '#38bdf8'
+        ? '#1d4ed8'
         : isHovered
-          ? 'rgba(255, 255, 255, 0.75)'
-          : 'rgba(255, 255, 255, 0.35)';
+          ? '#ff2e2e'
+          : '#09090b';
       ctx.stroke();
     }
 
@@ -882,11 +883,9 @@ export class UndoPictureGame {
 
   _drawCutPreview(ctx, line) {
     ctx.save();
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2.5;
-    ctx.setLineDash([7, 5]);
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 10;
+    ctx.strokeStyle = '#ff2e2e';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 5]);
     ctx.beginPath();
     ctx.moveTo(line.x1, line.y1);
     ctx.lineTo(line.x2, line.y2);

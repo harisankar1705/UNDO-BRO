@@ -52,9 +52,25 @@ export const MISSION_META = {
     lesson: 'Nobody remembers your awkward 2014 moment except you. Go to sleep.',
   },
   map: {
+    icon: '🗺',
+    category: 'life',
     title: 'Undo the Map',
     goal: 'Clear all 5 traffic/route hazards while keeping your Taco Destination.',
     lesson: 'Most delays are just clutter on the route. Clear the noise, keep the destination.',
+  },
+  relaxball: {
+    icon: '🫧',
+    category: 'relax',
+    title: 'Relaxing Ball',
+    goal: 'Gently squish & breathe with the soft orb to unravel all 6 tension knots.',
+    lesson: 'Not everything needs to be smashed. Sometimes slowing down undoes the knot.',
+  },
+  riddle: {
+    icon: '🔮',
+    category: 'relax',
+    title: 'Riddle Knowledge Ball',
+    goal: 'Solve all 5 riddles using the Knowledge Orb (and Ctrl+Z wrong guesses).',
+    lesson: 'Curiosity turns confusion into clarity—one riddle at a time.',
   },
 };
 
