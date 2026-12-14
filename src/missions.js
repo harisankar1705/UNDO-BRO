@@ -72,6 +72,13 @@ export const MISSION_META = {
     goal: 'Solve all 5 riddles using the Knowledge Orb (and Ctrl+Z wrong guesses).',
     lesson: 'Curiosity turns confusion into clarity—one riddle at a time.',
   },
+  crime3d: {
+    icon: '🕵️',
+    category: 'life',
+    title: '3D Crime House',
+    goal: 'Walk the 3D house, collect all 5 clues, and solve a mystery case.',
+    lesson: 'Every messy mystery unravels when you inspect the details up close.',
+  },
 };
 
 const STORAGE_KEY = 'undo_mission_completed_v1';

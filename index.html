@@ -3,51 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNDO MISSION — Sarcastic Stress-Relief Arcade</title>
+  <title>UNDO MISSION — Peak Maximalist Undo Arcade</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Arcade Bar -->
-    <header class="hud-bar">
+    <!-- LEFT COLUMN: Brand, Missions, & Game Navigation -->
+    <aside class="sidebar-col">
       <div class="brand">
         <span class="brand-icon" aria-hidden="true">↩</span>
         <div>
           <h1>UNDO MISSION</h1>
-          <p class="subtitle">Ctrl+Z Therapy for Modern Existence</p>
+          <p class="subtitle">10/10 Ctrl+Z Therapy</p>
         </div>
       </div>
 
-      <nav class="game-tabs" id="gameTabs" aria-label="Undo Games">
-        <button class="tab-btn active" data-game="hub">🏠 All Games</button>
-        <button class="tab-btn" data-game="relaxball">🫧 Relax Ball</button>
-        <button class="tab-btn" data-game="riddle">🔮 Riddle Ball</button>
-        <button class="tab-btn" data-game="picture">✂ Picture</button>
-        <button class="tab-btn" data-game="map">🗺 Map</button>
-        <button class="tab-btn" data-game="grammar">📝 Grammar</button>
-        <button class="tab-btn" data-game="code">💻 Code</button>
-        <button class="tab-btn" data-game="inbox">🔥 Inbox</button>
-        <button class="tab-btn" data-game="calendar">📅 Calendar</button>
-        <button class="tab-btn" data-game="budget">💸 Budget</button>
-        <button class="tab-btn" data-game="uihell">🍪 UI Hell</button>
-        <button class="tab-btn" data-game="diet">🍕 Diet</button>
-        <button class="tab-btn" data-game="alarm">⏰ Alarm</button>
-        <button class="tab-btn" data-game="thoughts">🧠 Overthinking</button>
-      </nav>
-
-      <div class="hud-right">
-        <button class="btn btn-gold" id="btnMissions" title="View your 10 Undo Missions & takeaways">
-          🎯 Missions: 0/10
+      <div class="sidebar-actions">
+        <button class="btn btn-gold" id="btnMissions" title="View your 13 Undo Missions & takeaways">
+          🎯 Missions: 0/13
         </button>
         <button class="btn btn-toggle active" id="btnGlobalSound" title="Toggle sound effects">
           🔊 Sound
         </button>
       </div>
-    </header>
 
-    <!-- Game Views Container -->
-    <main class="arcade-stage" id="arcadeStage">
-      <!-- HUB LISTING -->
+      <nav class="game-tabs" id="gameTabs" aria-label="Undo Games">
+        <button class="tab-btn active" data-game="hub">🏠 All Games (Hub)</button>
+        <button class="tab-btn" data-game="crime3d">🕵️ 3D Crime House</button>
+        <button class="tab-btn" data-game="relaxball">🫧 Relaxing Ball</button>
+        <button class="tab-btn" data-game="riddle">🔮 Riddle Ball</button>
+        <button class="tab-btn" data-game="picture">✂ Undo Picture</button>
+        <button class="tab-btn" data-game="map">🗺 Undo Map</button>
+        <button class="tab-btn" data-game="grammar">📝 Undo Grammar</button>
+        <button class="tab-btn" data-game="code">💻 Undo Code</button>
+        <button class="tab-btn" data-game="inbox">🔥 Undo Inbox</button>
+        <button class="tab-btn" data-game="calendar">📅 Undo Calendar</button>
+        <button class="tab-btn" data-game="budget">💸 Undo Budget</button>
+        <button class="tab-btn" data-game="uihell">🍪 Undo UI Hell</button>
+        <button class="tab-btn" data-game="diet">🍕 Undo Diet</button>
+        <button class="tab-btn" data-game="alarm">⏰ Undo Alarm</button>
+        <button class="tab-btn" data-game="thoughts">🧠 Overthinking</button>
+      </nav>
+    </aside>
+
+    <!-- RIGHT COLUMN: Active Game / Hub Stage -->
+    <main class="main-col" id="arcadeStage">
+      <!-- HUB LISTING (3-Column Grid) -->
       <section class="game-view active" id="view-hub"></section>
 
       <!-- GAME 1: UNDO THE PICTURE -->
@@ -84,12 +85,11 @@
             Drag across the picture to slice it into puzzle pieces (at least 4 pieces).
           </div>
 
-          <!-- Victory Overlay -->
           <div class="modal-overlay hidden" id="victoryModal">
             <div class="modal-card victory-card">
               <div class="victory-badge">CTRL+Z SUCCESSFUL</div>
               <h2>Picture Restored!</h2>
-              <p class="victory-sub">You destroyed art just to put it back together. Truly therapeutic.</p>
+              <p class="victory-sub">You disassembled the picture and brought it back together.</p>
               <div class="victory-stats">
                 <div>
                   <span class="v-label">Pieces</span>
@@ -105,17 +105,16 @@
                 </div>
               </div>
               <div class="modal-actions">
-                <button class="btn btn-secondary" id="btnReplaySame">Destroy Again</button>
-                <button class="btn btn-primary" id="btnNextPicture">Next Victim</button>
+                <button class="btn btn-secondary" id="btnReplaySame">Play Again</button>
+                <button class="btn btn-primary" id="btnNextPicture">Next Picture</button>
               </div>
             </div>
           </div>
 
-          <!-- Picture Picker Modal -->
           <div class="modal-overlay hidden" id="galleryModal">
             <div class="modal-card gallery-card">
               <div class="modal-header">
-                <h2>Choose a Picture to Ruin</h2>
+                <h2>Choose a Comical Picture</h2>
                 <button class="icon-btn" id="btnCloseGallery" aria-label="Close">✕</button>
               </div>
               <div class="gallery-grid" id="galleryGrid"></div>
@@ -147,16 +146,10 @@
         </footer>
       </section>
 
-      <!-- GAME 2: UNDO THE GRAMMAR -->
+      <!-- GAMES 2-13 -->
       <section class="game-view" id="view-grammar"></section>
-
-      <!-- GAME 3: UNDO THE CODE -->
       <section class="game-view" id="view-code"></section>
-
-      <!-- GAME 4: UNDO THE INBOX -->
       <section class="game-view" id="view-inbox"></section>
-
-      <!-- GAMES 5-10 -->
       <section class="game-view" id="view-calendar"></section>
       <section class="game-view" id="view-budget"></section>
       <section class="game-view" id="view-uihell"></section>
@@ -166,6 +159,7 @@
       <section class="game-view" id="view-map"></section>
       <section class="game-view" id="view-relaxball"></section>
       <section class="game-view" id="view-riddle"></section>
+      <section class="game-view" id="view-crime3d"></section>
     </main>
 
     <!-- Mission Control Modal -->
@@ -174,7 +168,7 @@
         <div class="modal-header">
           <div>
             <h2>The Undo Mission: Daily Reset</h2>
-            <p class="missions-sub" id="missionsSummary">0 of 10 life-stress missions cleared.</p>
+            <p class="missions-sub" id="missionsSummary">0 of 13 life-stress missions cleared.</p>
           </div>
           <button class="icon-btn" id="btnCloseMissions" aria-label="Close">✕</button>
         </div>

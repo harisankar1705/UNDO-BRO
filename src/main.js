@@ -8,6 +8,7 @@ import { UndoUIHellGame } from './games/undoUIHell.js';
 import { UndoMapGame } from './games/undoMap.js';
 import { UndoRelaxBallGame } from './games/undoRelaxBall.js';
 import { UndoRiddleGame } from './games/undoRiddle.js';
+import { UndoCrime3DGame } from './games/undoCrime3d.js';
 import { MissionManager, MISSION_META } from './missions.js';
 
 const HUB_GROUPS = [
@@ -19,7 +20,7 @@ const HUB_GROUPS = [
   {
     title: '🧭 Life & Clarity',
     desc: 'Undo daily clutter while protecting what actually matters.',
-    ids: ['map', 'calendar', 'budget', 'diet', 'alarm'],
+    ids: ['crime3d', 'map', 'calendar', 'budget', 'diet', 'alarm'],
   },
   {
     title: '⚡ Work & Digital Detox',
@@ -29,6 +30,7 @@ const HUB_GROUPS = [
 ];
 
 const GAME_ICONS = {
+  crime3d: '🕵️',
   relaxball: '🫧',
   riddle: '🔮',
   picture: '✂',
@@ -74,6 +76,7 @@ window.addEventListener('DOMContentLoaded', () => {
     map: new UndoMapGame(document.getElementById('view-map'), () => missions.complete('map')),
     relaxball: new UndoRelaxBallGame(document.getElementById('view-relaxball'), () => missions.complete('relaxball')),
     riddle: new UndoRiddleGame(document.getElementById('view-riddle'), () => missions.complete('riddle')),
+    crime3d: new UndoCrime3DGame(document.getElementById('view-crime3d'), () => missions.complete('crime3d')),
   };
 
   const hubRoot = document.getElementById('view-hub');
@@ -92,6 +95,7 @@ window.addEventListener('DOMContentLoaded', () => {
             <small>Missions Cleared</small>
           </div>
         </div>
+        <div class="hub-columns">
         ${HUB_GROUPS.map(
           (g) => `
           <section class="hub-section">
@@ -120,6 +124,7 @@ window.addEventListener('DOMContentLoaded', () => {
           </section>
         `
         ).join('')}
+        </div>
       </div>
     `;
     hubRoot.querySelectorAll('[data-launch]').forEach((card) => {
