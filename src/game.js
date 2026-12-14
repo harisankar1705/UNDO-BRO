@@ -798,8 +798,8 @@ export class UndoPictureGame {
 
     // Draw target frame
     ctx.save();
-    ctx.strokeStyle = this.phase === 'SOLVED' ? '#ff2442' : '#1d4ed8';
-    ctx.lineWidth = this.phase === 'SOLVED' ? 4 : 2.5;
+    ctx.strokeStyle = this.phase === 'SOLVED' ? '#00e676' : '#ff2e93';
+    ctx.lineWidth = this.phase === 'SOLVED' ? 4 : 3;
     ctx.setLineDash(this.phase === 'CUT' || this.phase === 'SOLVED' ? [] : [10, 6]);
     ctx.strokeRect(this.frameLeft - 1, this.frameTop - 1, this.frameW + 2, this.frameH + 2);
     ctx.restore();
@@ -845,7 +845,7 @@ export class UndoPictureGame {
     ctx.rotate(p.rotation);
 
     if (this.phase === 'REARRANGE') {
-      ctx.shadowColor = isDragged ? 'rgba(29, 78, 216, 0.38)' : 'rgba(255, 77, 141, 0.28)';
+      ctx.shadowColor = isDragged ? 'rgba(0, 230, 118, 0.45)' : 'rgba(255, 46, 147, 0.3)';
       ctx.shadowBlur = isDragged ? 22 : 12;
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = isDragged ? 10 : 5;
@@ -869,12 +869,12 @@ export class UndoPictureGame {
     // Soft Maximalist edge stroke
     ctx.shadowColor = 'transparent';
     if (this.phase !== 'SOLVED') {
-      ctx.lineWidth = isDragged || isHovered ? 3 : 1.8;
+      ctx.lineWidth = isDragged || isHovered ? 3 : 2;
       ctx.strokeStyle = isDragged
-        ? '#1d4ed8'
+        ? '#00e676'
         : isHovered
-          ? '#ff2442'
-          : 'rgba(29, 78, 216, 0.45)';
+          ? '#ffe600'
+          : 'rgba(255, 46, 147, 0.55)';
       ctx.stroke();
     }
 
@@ -883,8 +883,8 @@ export class UndoPictureGame {
 
   _drawCutPreview(ctx, line) {
     ctx.save();
-    ctx.strokeStyle = '#ff2e2e';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#ff2e93';
+    ctx.lineWidth = 3.5;
     ctx.setLineDash([8, 5]);
     ctx.beginPath();
     ctx.moveTo(line.x1, line.y1);

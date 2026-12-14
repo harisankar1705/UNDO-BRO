@@ -250,8 +250,8 @@ export class UndoRelaxBallGame {
     // Breathing guide halo
     const breathScale = 1 + Math.sin((t / 8) * Math.PI * 2) * 0.16;
     ctx.save();
-    ctx.strokeStyle = 'rgba(29, 78, 216, 0.25)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(0, 200, 83, 0.38)';
+    ctx.lineWidth = 3.5;
     ctx.setLineDash([8, 6]);
     ctx.beginPath();
     ctx.arc(this.orb.x, this.orb.y, this.orb.r * 1.45 * breathScale, 0, Math.PI * 2);
@@ -275,8 +275,8 @@ export class UndoRelaxBallGame {
       if (k.undone) continue;
       const bobY = k.y + Math.sin(t * 1.8 + k.phase) * 6;
       ctx.save();
-      ctx.fillStyle = '#ff2442';
-      ctx.shadowColor = 'rgba(255, 36, 66, 0.35)';
+      ctx.fillStyle = '#ffe600';
+      ctx.shadowColor = 'rgba(255, 46, 147, 0.38)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetX = 0;
       ctx.shadowOffsetY = 6;
@@ -285,8 +285,8 @@ export class UndoRelaxBallGame {
       ctx.fill();
 
       ctx.shadowColor = 'transparent';
-      ctx.fillStyle = '#172554';
-      ctx.font = '800 11px sans-serif';
+      ctx.fillStyle = '#044e2b';
+      ctx.font = '900 11px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(k.label, k.x, bobY + k.r + 16);
       ctx.restore();
@@ -297,14 +297,14 @@ export class UndoRelaxBallGame {
     ctx.translate(this.orb.x, this.orb.y);
     ctx.scale(this.orb.squishX * breathScale * 0.96, this.orb.squishY * breathScale * 0.96);
 
-    ctx.shadowColor = 'rgba(29, 78, 216, 0.35)';
+    ctx.shadowColor = 'rgba(255, 46, 147, 0.42)';
     ctx.shadowBlur = 28;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 12;
     const grad = ctx.createRadialGradient(-20, -20, 10, 0, 0, this.orb.r);
-    grad.addColorStop(0, '#ffb3cd');
-    grad.addColorStop(0.55, '#ff4d8d');
-    grad.addColorStop(1, '#1d4ed8');
+    grad.addColorStop(0, '#ffe600');
+    grad.addColorStop(0.55, '#ff2e93');
+    grad.addColorStop(1, '#00e676');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(0, 0, this.orb.r, 0, Math.PI * 2);
