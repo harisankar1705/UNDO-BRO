@@ -86,6 +86,13 @@ export const MISSION_META = {
     goal: 'Swing across the city skyline and undo all 6 floating Stress Drones.',
     lesson: 'Momentum beats gravity—and if you fall, you can always Ctrl+Z.',
   },
+  lanternroot: {
+    icon: '🔦',
+    category: 'relax',
+    title: 'Lanternroot',
+    goal: 'Dig underground with your lantern robot and collect 20 crystals before light runs out.',
+    lesson: 'Even in the dark, every small dig reveals a little more light.',
+  },
 };
 
 const STORAGE_KEY = 'undo_mission_completed_v1';

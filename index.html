@@ -19,16 +19,22 @@
       </div>
 
       <div class="sidebar-actions">
-        <button class="btn btn-gold" id="btnMissions" title="View your 13 Undo Missions & takeaways">
-          🎯 Missions: 0/13
+        <button class="btn btn-gold" id="btnMissions" title="View your 16 Undo Missions & takeaways">
+          🎯 Missions: 0/16
         </button>
-        <button class="btn btn-toggle active" id="btnGlobalSound" title="Toggle sound effects">
-          🔊 Sound
-        </button>
+        <div class="sidebar-row">
+          <button class="btn btn-toggle active" id="btnGlobalSound" title="Toggle sound effects">
+            🔊 Sound
+          </button>
+          <button class="btn btn-primary" id="btnFullscreen" title="Enlarge / Fullscreen game">
+            ⛶ Fullscreen
+          </button>
+        </div>
       </div>
 
       <nav class="game-tabs" id="gameTabs" aria-label="Undo Games">
         <button class="tab-btn active" data-game="hub">🏠 All Games (Hub)</button>
+        <button class="tab-btn" data-game="lanternroot">🔦 Lanternroot</button>
         <button class="tab-btn" data-game="ropehero">🕷️ Rope Hero</button>
         <button class="tab-btn" data-game="crime3d">🕵️ 3D Crime House</button>
         <button class="tab-btn" data-game="relaxball">🫧 Relaxing Ball</button>
@@ -162,7 +168,12 @@
       <section class="game-view" id="view-riddle"></section>
       <section class="game-view" id="view-crime3d"></section>
       <section class="game-view" id="view-ropehero"></section>
+      <section class="game-view" id="view-lanternroot">
+        <iframe class="embedded-game" src="games/lanternroot.html" title="Lanternroot"></iframe>
+      </section>
     </main>
+
+    <button class="btn btn-gold exit-enlarge hidden" id="btnExitEnlarge">✕ Exit Fullscreen</button>
 
     <!-- Mission Control Modal -->
     <div class="modal-overlay hidden" id="missionsModal">

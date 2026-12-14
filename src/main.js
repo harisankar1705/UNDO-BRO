@@ -16,7 +16,7 @@ const HUB_GROUPS = [
   {
     title: '🌿 Relax & Mindful',
     desc: 'Calm your nervous system, breathe, and solve gentle puzzles.',
-    ids: ['ropehero', 'relaxball', 'riddle', 'picture', 'thoughts'],
+    ids: ['lanternroot', 'ropehero', 'relaxball', 'riddle', 'picture', 'thoughts'],
   },
   {
     title: '🧭 Life & Clarity',
@@ -31,6 +31,7 @@ const HUB_GROUPS = [
 ];
 
 const GAME_ICONS = {
+  lanternroot: '🔦',
   ropehero: '🕷️',
   crime3d: '🕵️',
   relaxball: '🫧',
@@ -146,6 +147,35 @@ window.addEventListener('DOMContentLoaded', () => {
     sfx.enabled = !sfx.enabled;
     btnSound.classList.toggle('active', sfx.enabled);
     btnSound.textContent = sfx.enabled ? '🔊 Sound' : '🔇 Muted';
+  });
+
+  // Fullscreen & Enlarge Stage toggle
+  const shell = document.querySelector('.app-shell');
+  const btnFullscreen = document.getElementById('btnFullscreen');
+  const btnExitEnlarge = document.getElementById('btnExitEnlarge');
+
+  const toggleEnlarge = async () => {
+    const entering = !shell.classList.contains('enlarged');
+    shell.classList.toggle('enlarged', entering);
+    btnExitEnlarge.classList.toggle('hidden', !entering);
+    if (entering) {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        try { await document.documentElement.requestFullscreen(); } catch {}
+      }
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      try { await document.exitFullscreen(); } catch {}
+    }
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+  };
+
+  btnFullscreen.addEventListener('click', toggleEnlarge);
+  btnExitEnlarge.addEventListener('click', toggleEnlarge);
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && shell.classList.contains('enlarged')) {
+      shell.classList.remove('enlarged');
+      btnExitEnlarge.classList.add('hidden');
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
+    }
   });
 
   // Global Ctrl+Z routes to the active mini-game
